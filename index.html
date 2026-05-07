@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .container{
+            width:50%;
+            margin:auto;
+            border:1px solid red;
+        }
+        .container h1{
+            text-align:center;
+        }
+       
+        form{
+            margin:auto;
+            width:90%;
+        }
+            form div{
+                margin:10px;
+            }
+            form div input{
+                width:80%;
+                outline:none;
+                border-radius:5px;
+                font-size:18px;
+                padding:6px 0px;
+            }
+            form div label{
+                font-size:19px;
+               font-weight:bold;
+               display:block;
+            }
+            #genders{
+                display:inline;
+            }
+            #gender,#gender1,#gender2{
+                width:initial;
+            }
+            #captcha,#ecaptcha{
+                width:200px;
+                height:50px;
+                font-size:26px;
+                text-align:center;
+                font-weight:bold;
+            }
+            #refresh{
+                width:60px;
+                font-size:30px;
+                padding:10px;
+                border:none;
+                background-color:#00A6ED;
+            }
+            #refresh:active{
+                padding:0px;
+            }
+            span{
+                color:red;
+            }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Register Form</h1>
+        <form name="myform" onsubmit="return valid()" action="main.html" method="post">
+            <div>
+                <label>Enter FullName</label>
+                <input type="text" name="fullname" id="fullname"><br>
+                <span id="nameerror"></span>
+            </div>
+            <div>
+                <label>Enter PhoneNumber</label>
+                <input type="text" name="phone" id="phone">
+                <br>
+                <span id="phoneerror"></span>
+            </div>
+            <div>
+                <label>Enter Your DOB</label>
+                <input type="date" name="dob" id="dob">
+                <br>
+                <span id="doberror"></span>
+            </div>
+                        
+            <div>
+                <label>Select Gender</label>
+                <br>
+                <input type="radio" name="gender" value="Male" id="gender">
+                <label for="gender" id="genders">Male</label>
+                <input type="radio" name="gender" value="Female" id="gender1">
+                <label for="gender1" id="genders">Female</label>
+                <input type="radio" name="gender" value="Others" id="gender2">
+                <label for="gender2" id="genders">Others</label>
+                <br>
+                <span id="gendererror"></span>
+            </div>
+            <div>
+                <label>Enter Your Email</label>
+                <input type="text" name="mail" id="mail">
+                <br>
+                <span id="mailerror"></span>
+            </div>
+            <div>
+                <label>Enter Your Password</label>
+                <input type="password" name="pword1" onkeyup="passFun()">  
+                <br>
+                <span id="passworderror1"></span>              
+            </div>
+            <div>
+                <label>Enter Confirm Paassword</label>
+                <input type="password" name="pword2">
+                <br>
+                <span id="passworderror"></span>
+            </div>
+
+            <div>
+                <label>Enter Captcha</label>
+              <div>
+                <input type="text" id="captcha" name="captcha">
+                <input type="text" id="ecaptcha" name="ecaptcha" disabled>
+                <input type="button" value="🔃" id="refresh" onclick="captchaFun()">
+              </div>
+            </div>
+
+
+
+            <div style="text-align:center;">
+                <input type="submit" value="Register" style="background-color:blue;border:none;color:white;padding:15px;width:200px">
+            </div>
+        </form>
+    </div>
+
+
+
+    <script>
+        function valid()
+        {
+            var name=document.myform.fullname.value
+            var phone=document.myform.phone.value
+            var dob=document.myform.dob.value
+            var gender=document.myform.gender.value
+            var mail=document.myform.mail.value
+            var pword1=document.myform.pword1.value
+            var pword2=document.myform.pword2.value
+            var maxdob=new Date(1994,0,1)
+            var mindob=new Date(2006,0,1)
+            var edob=new Date(dob)
+            var at=mail.indexOf("@")
+            var dot=mail.lastIndexOf(".")
+            var captcha=document.myform.captcha.value
+            var ecaptcha=document.myform.ecaptcha.value
+
+            if(name=="" || name.trim()=="")
+            {
+                document.getElementById("nameerror").innerHTML="* Please Enter YourName.!!😞"
+                return false
+            }
+            else{
+                document.getElementById("nameerror").innerHTML=""
+            }
+            if(phone=="")
+            {
+                document.getElementById("phoneerror").innerHTML="* Please Enter Your Phone.!!😞"
+                return false
+            }
+            else if(phone.length!=10 || isNaN(phone))
+            {
+                document.getElementById("phoneerror").innerHTML="* Please Enter Valid Phone.!!😞"
+                return false
+            }
+            else
+            {
+                document.getElementById("phoneerror").innerHTML=""
+            }
+
+
+            if(dob=="")
+            {
+                document.getElementById("doberror").innerHTML="* Please Enter Your DOB.!!😞"
+                return false
+            }
+            else if(edob>mindob || edob<maxdob)
+            {
+                document.getElementById("doberror").innerHTML="* Please Enter Valid DOB.!!😞"
+                return false
+            }
+            else
+            {
+                document.getElementById("doberror").innerHTML=""
+            }
+            if(gender=="")
+            {
+                document.getElementById("gendererror").innerHTML="* Please Select Your Gender.!!😞"
+                return false
+            }
+            else
+            {
+                document.getElementById("gendererror").innerHTML=""
+            }
+            if(mail=="")
+            {
+                document.getElementById("mailerror").innerHTML="* Please Enter Your Email.!!😞"
+                return false
+            }
+            else if(at<3 || at+4>dot || dot+3>mail.length)
+            {
+                document.getElementById("mailerror").innerHTML="* Please Enter Valid Email.!!😞"
+                return false
+            }
+            else
+            {
+                document.getElementById("mailerror").innerHTML=""
+            }
+            if(pword1=="")
+            {
+                alert("Please Enter Your Password.!!😞")
+                return false
+            }
+            else if(pword1!=pword2)
+            {
+                document.getElementById("passworderror").innerHTML="* Password and Confirm Password Are Not Matching. 😞"
+                return false
+            }
+            else
+            {
+                document.getElementById("passworderror").innerHTML=""
+            }
+            if(captcha!=ecaptcha)
+            {
+                alert("Please Enter Valid Captcha.!!😞")
+                return false
+            }
+        }
+
+
+        function passFun()
+        {
+            var pword1=document.myform.pword1.value
+            var pword2=document.myform.pword2.value
+           if(pword1.length>0 &&pword1.length<=5)
+           {
+            document.getElementById("passworderror1").innerHTML="Weak password 😞"
+           }
+           else if(pword1.length>5 && pword1.length<=8)
+           {
+            document.getElementById("passworderror1").innerHTML="Medium password 🤨"
+           }
+           else if(pword1.length>8)
+           {
+            document.getElementById("passworderror1").innerHTML="Strong password 😎"
+           }
+           else
+           {
+            document.getElementById("passworderror1").innerHTML=""
+           }
+        }
+
+
+        function captchaFun()
+        {
+            var captcha=document.myform.captcha.value
+            var ecaptcha=document.myform.ecaptcha.value
+
+            var data="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789abcdefghijklmnopqrstuvwxyz@#$%^&*()"
+            var res=""
+            for(var i=1;i<=6;i++)
+            {
+                 res+=data[Math.floor(Math.random()*data.length)]
+            }
+            document.myform.ecaptcha.value=res
+          
+        }
+        captchaFun()
+
+    </script>
+</body>
+</html>
